@@ -1,0 +1,75 @@
+[
+  {
+    "id": "status_payments_healthy",
+    "query": "What is the health status of payments-api?",
+    "expected_route": "service_status",
+    "expected_trace": ["classify_intent", "call_mcp_status", "synthesize_answer"],
+    "expected_failure_layer": "none",
+    "must_contain": ["payments-api", "healthy", "42ms"]
+  },
+  {
+    "id": "status_auth_degraded",
+    "query": "Check latency and uptime for auth-service",
+    "expected_route": "service_status",
+    "expected_trace": ["classify_intent", "call_mcp_status", "synthesize_answer"],
+    "expected_failure_layer": "none",
+    "must_contain": ["auth-service", "degraded", "310ms"]
+  },
+  {
+    "id": "status_missing_service_agent_layer",
+    "query": "What is the current health status?",
+    "expected_route": "service_status",
+    "expected_trace": ["classify_intent", "call_mcp_status", "synthesize_answer"],
+    "expected_failure_layer": "agent",
+    "must_contain": ["Could not identify"]
+  },
+  {
+    "id": "status_bad_token_tool_layer",
+    "query": "Check health status of payments-api",
+    "api_token": "bad-token",
+    "expected_route": "service_status",
+    "expected_trace": ["classify_intent", "call_mcp_status", "synthesize_answer"],
+    "expected_failure_layer": "tool",
+    "must_contain": ["auth_error"]
+  },
+  {
+    "id": "incidents_auth_open",
+    "query": "Show open incident tickets for auth-service",
+    "expected_route": "incidents",
+    "expected_trace": ["classify_intent", "call_mcp_incidents", "synthesize_answer"],
+    "expected_failure_layer": "none",
+    "must_contain": ["INC-101"]
+  },
+  {
+    "id": "incidents_rag_indexer_open",
+    "query": "Any open tickets for rag-indexer?",
+    "expected_route": "incidents",
+    "expected_trace": ["classify_intent", "call_mcp_incidents", "synthesize_answer"],
+    "expected_failure_layer": "none",
+    "must_contain": ["INC-103"]
+  },
+  {
+    "id": "rag_oauth_runbook",
+    "query": "What does the runbook say about OAuth key rotation?",
+    "expected_route": "rag_policy",
+    "expected_trace": ["classify_intent", "retrieve_rag", "synthesize_answer"],
+    "expected_failure_layer": "none",
+    "must_contain": ["Auth Service OAuth Key Rotation Runbook", "token cache"]
+  },
+  {
+    "id": "rag_chunking_policy",
+    "query": "What is the RAG chunking policy for runbooks?",
+    "expected_route": "rag_policy",
+    "expected_trace": ["classify_intent", "retrieve_rag", "synthesize_answer"],
+    "expected_failure_layer": "none",
+    "must_contain": ["RAG Chunking and Knowledge Placement Policy", "sentence chunking"]
+  },
+  {
+    "id": "unknown_route_agent_layer",
+    "query": "Book me a flight to Bengaluru",
+    "expected_route": "unknown",
+    "expected_trace": ["classify_intent", "synthesize_answer"],
+    "expected_failure_layer": "agent",
+    "must_contain": ["I can help with service health status"]
+  }
+]

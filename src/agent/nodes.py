@@ -184,9 +184,10 @@ def synthesize_answer(state: AgentState) -> dict[str, object]:
 
     if route == "rag_policy":
         hits = state.get("rag_context", [])
-        top = hits[0]
+        title = hits[0]["title"]
+        combined_text = " ".join(str(h["text"]) for h in hits)
         return {
-            "final_answer": f"[{top['title']}] {top['text']}",
+            "final_answer": f"[{title}] {combined_text}",
             "trace": trace,
         }
 
