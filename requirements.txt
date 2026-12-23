@@ -1,0 +1,19 @@
+# Core Agent & MCP
+langgraph
+langchain-core
+mcp
+httpx
+
+# RAG & Vector DB
+chromadb
+
+# Config & Validation
+pydantic
+pydantic-settings
+python-dotenv
+
+# Testing, Linting & Type Checking
+pytest
+pytest-asyncio
+ruff
+mypy
